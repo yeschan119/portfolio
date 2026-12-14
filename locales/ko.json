@@ -68,12 +68,198 @@
         "ai1": "실시간 추론 Edge 객체 탐지 모델링",
         "ai2": "AI 데이터 어노테이션·세그멘테이션 워크플로우",
         "aiagent": "AI 개발환경 구축 및 Agent 업무 자동화 시스템 설계",
+        "codebuddy": "직접 만든 Claude Code 플러그인. 승인 게이트·명령 가드·매뉴얼 기반 개발 하네스",
         "mcpagent":"ERP 업무별 보조 에이전트와 길안내 MCP 도구 체계 — 13개 업무 · 도구 96종",
         "erp-db": "97테이블 ERP DB 설계, 데이터 이관, 16개 배치 자동화",
         "erp-arch": "150테이블 ERP 아키텍처 결정 — ADR 8건"
     },
 
     "projects": {
+
+        "code-buddy": {
+
+            "main": "모든 레포에 같은 개발 규칙과 안전장치를 적용하기 위해 직접 설계·구현하여 매일 사용하는 Claude Code 플러그인. 실제 프로젝트에서 다양한 AI Native 플러그인을 적용·검증하고, 효과가 확인된 방식만 채택",
+
+            "loc": "기여도 : 100%(설계, 구현, 마켓플레이스 배포) · 오픈소스",
+
+            "summary": {
+
+                "a": "개인 설정이 아닌 플러그인으로 패키징하여, 설치 명령 2회로 어느 레포에서든 같은 규칙·매뉴얼·가드가 적용",
+
+                "b": "다양한 AI Native 플러그인을 실제 프로젝트에 적용해 매일 쓰는 기능과 쓰지 않는 기능을 가려내고, 검증된 것만 남김 (DRY · KISS · YAGNI)",
+
+                "c": "승인 전 코드 편집 차단, 비가역 명령 차단, commit·push·PR·merge 승인 우선 git을 훅으로 강제",
+
+                "d": "사용자 교정을 .claude/lessons.md에 기록하고 다음 세션에 자동 주입하여 같은 실수를 반복하지 않도록 학습"
+
+            },
+
+            "own": {
+
+                "desc": "남이 만든 도구를 설치해 쓰는 데서 멈추지 않고, 실제 프로젝트에서 검증한 개발 방식을 내 플러그인으로 만들어 매일 사용",
+
+                "use": "모든 개발 작업이 code-buddy 위에서 진행됨. 요청마다 매뉴얼을 고르고, 승인 후에만 코드를 수정하며, PR까지 같은 절차로 마무리",
+
+                "validate": "여러 AI Native 플러그인을 실제 업무 프로젝트에 적용하며 효과를 비교하고, 반복해서 쓰는 기능만 남겨 하나의 하네스로 통합",
+
+                "evolve": "쓰다가 불편한 점이 생기면 바로 고쳐 배포. 예: commit & pr 요청 한 번으로 질문 없이 PR까지 만들도록 훅을 개선"
+
+            },
+
+            "arch": {
+
+                "desc": "구성 요소를 실제 위치 기준 7개 영역으로 나눈 전체 구조. 훅이 세션 시작 시 규칙을 주입하고, 메인 스레드가 매뉴얼을 고르고, delegate-worker가 구현·검증하며, PreToolUse 가드가 모든 편집과 명령을 gate 상태와 대조",
+
+                "you": "프롬프트, 승인 보고서 결재, gate 명령(/break-ground · /open-gate · /autopilot)",
+
+                "hooksin": "session_start.py가 RULES.md·lessons·gate 명령을 주입하고, prompt_reminder.py가 요청마다 매뉴얼 선택을 상기시키며 autopilot·ship 승인을 기록",
+
+                "session": "메인 스레드는 매뉴얼 매칭·승인 보고서·완료 보고를 담당. delegate-worker는 WORKER.md를 먼저 읽고 구현·검증, comment-hunter는 주석 리뷰 전담",
+
+                "content": "rules 3종(RULES 상시 주입 · WORKER 서브에이전트용 · STYLE 필요 시), manuals 22, skills 41, principles 23, agents 2. 실행되지 않고 Claude가 읽는 지식",
+
+                "pretool": "build_gate.py는 승인 전 코드 편집을 막고, bash_guard.py는 셸 명령을 통과·확인·차단으로 분류",
+
+                "gates": "~/.claude/code-buddy/gates/에 build·danger·testfile·autonomy·ship 상태를 저장. 레포를 더럽히지 않고 시간이 지나면 자동으로 다시 잠김",
+
+                "targets": "허용된 편집만 레포에 반영되고 commit·push·PR은 GitHub로. merge는 항상 사람이 결정"
+
+            },
+
+            "flow": {
+
+                "desc": "모든 작업은 같은 5단계를 거침. 승인 전에는 코드 편집·커밋·배포가 일어나지 않음",
+
+                "request": "요청을 받으면 22개 매뉴얼 중 하나를 골라 답변 첫 줄에 명시",
+
+                "manual": "매뉴얼의 읽기 전용 단계(추적·조사·설계)만 먼저 수행",
+
+                "approval": "한 페이지 승인 보고서를 제출하고, 결재 전까지 코드 편집 불가",
+
+                "build": "승인된 범위만 구현하고, 코드를 쓰지 않은 delegate-worker가 검증(PASS · FAIL · INCOMPLETE)",
+
+                "pr": "완료 보고 후 commit·push·PR. merge는 항상 사람이 결정"
+
+            },
+
+            "guard": {
+
+                "desc": "모든 Edit·Write·Bash 호출은 실행 직전 PreToolUse 훅을 거쳐 통과·확인·차단 중 하나로 판정",
+
+                "pass": "읽기 명령, 그리고 ship 요청(commit & pr · open-pr · drive-pr)이 승인한 commit·push·PR",
+
+                "ask": "merge, rm, sudo, 패키지 설치, 마이그레이션처럼 되돌리기 어렵거나 외부에 보이는 명령",
+
+                "block": "force push, reset --hard, rm -rf, 파괴적 SQL, --base 없는 PR, 승인 전 코드 편집. 사용자가 gate를 직접 열어야만 허용"
+
+            },
+
+            "lib": {
+
+                "desc": "RULES.md가 요청을 매뉴얼로 연결하고, 매뉴얼은 단계마다 스킬을 호출하며, 스킬은 판단 근거로 원칙을 인용하는 3단 구조"
+
+            },
+
+            "impact": {
+
+                "consistency": "어느 레포에서든 같은 규칙·매뉴얼·검증 절차로 작업",
+
+                "safety": "승인 전 편집, 비가역 명령, 무단 merge를 실행 단계에서 차단",
+
+                "speed": "ship 요청 한 번으로 commit부터 PR까지 질문 없이 진행",
+
+                "learning": "교정이 lessons로 쌓여 세션이 거듭될수록 같은 실수가 줄어듦"
+
+            },
+
+            "skills": {
+
+                "break-ground": "승인 직후 코드 편집 gate를 열고 작업이 끝나면 잠금",
+
+                "open-gate": "비가역 명령 gate를 사용자가 잠시 열기",
+
+                "test-commit-gate": "요청하지 않은 테스트 파일 커밋을 막는 gate 제어",
+
+                "autopilot": "한 작업을 승인 질문 없이 끝까지 실행 (merge·비가역 명령은 계속 정지)",
+
+                "decision-tree-interview": "계획의 모든 결정이 정해질 때까지 라운드별 인터뷰",
+
+                "decision-tree-with-adr": "인터뷰하면서 용어집과 ADR을 함께 기록",
+
+                "brainstorming": "느슨한 아이디어를 질문·대안·트레이드오프로 승인된 설계까지 발전",
+
+                "domain-modeling": "용어를 검증하고 시나리오로 엣지 케이스를 찾아 GLOSSARY·ADR 작성",
+
+                "write-spec": "합의된 내용을 문제·해법·사용자 스토리·구현 결정이 담긴 스펙으로 정리",
+
+                "sketch-types-first": "코드 전에 타입·시그니처·모듈 구조를 먼저 설계",
+
+                "write-questionnaire": "혼자 답할 수 없는 결정을 다른 사람이 채울 설문으로 작성",
+
+                "plan-large-change": "맞는 매뉴얼이 없는 대규모 변경을 감사 가능한 계획으로 설계",
+
+                "test-first": "버그를 재현하는 실패 테스트부터 작성",
+
+                "trace-change-impact": "diff 밖에서 깨질 수 있는 곳을 찾아 핵심 사실을 증명",
+
+                "bake-off": "같은 작업을 병렬 후보로 구현해 가장 좋은 안에 장점을 합침",
+
+                "fan-out-workers": "병렬 워커를 띄우고 결과를 하나의 보고서로 취합",
+
+                "build-app-verifier": "앱을 사용자처럼 조작하는 프로젝트 전용 검증 스킬 생성",
+
+                "sync-app-verifier": "검증 스킬과 기능 맵을 코드와 주기적으로 동기화",
+
+                "build-tla-verifier": "프로젝트용 TLA+ 정형 검증 스킬 생성",
+
+                "check-tla-model": "기존 TLA+ 모델 1회 검사",
+
+                "benchmark-list": "성능 측정값의 신뢰성을 체크리스트로 검증",
+
+                "build-guardrails": "에이전트가 반복하는 실수를 찾아 구조적으로 불가능하게 만듦",
+
+                "review": "diff 규모·위험도에 따라 리뷰 방식을 고르는 라우터",
+
+                "review-light": "작은 diff를 정확성·규칙 두 축으로 리뷰",
+
+                "review-against-spec": "스펙 대비 누락·과잉 구현 검사",
+
+                "review-adversarially": "설계나 diff를 공격적으로 검증해 맹점 탐색",
+
+                "purge-comments": "comment-hunter로 불필요한 주석과 우회 코드 제거",
+
+                "lint-prose": "글에서 AI 티 나는 표현 제거",
+
+                "write-technical-docs": "Diátaxis 구조와 개발자 문서 스타일로 기술 문서 작성",
+
+                "explain": "주니어·미드·시니어 수준에 맞춰 작업 내용 설명",
+
+                "show-code-walkthrough": "코드가 어떻게 동작하는지 단계별로 안내",
+
+                "show-design-rationale": "왜 이렇게 설계됐는지 근거를 추적",
+
+                "research": "공식 문서·소스 등 1차 자료로 조사하고 인용과 함께 저장",
+
+                "catch-me-up": "마지막 메시지 이후 바뀐 내용을 쉽게 요약",
+
+                "restore-recent-context": "대화 기록과 현재 상태로 작업 맥락 복원",
+
+                "log-decisions": "장시간·무인 작업의 결정 기록을 TSV로 남김",
+
+                "record-lessons": "세션의 교정 사항을 lessons로 기록하고 스킬 수정 제안",
+
+                "capture-my-work": "사용자의 작업 방식을 개인 스킬로 캡처",
+
+                "assign-agent-models": "역할별 모델과 추론 예산 설정",
+
+                "toggle-statusline": "브랜치·모델·사용량·컨텍스트 HUD 상태줄 켜기/끄기",
+
+                "guide-code-buddy": "설치·승인 gate·스킬 선택 안내"
+
+            }
+
+        },
+
         "bi-report": {
             "main": "대규모 Client를 위한 AWS QuickSight 기반 프로덕션 리포트 플랫폼. 임베디드 BI, 멀티테넌트 접근 제어, 데이터베이스 기반 분석 모델링, 그리고 세션 비용 최적화를 포함한 데이터 분석 시스템을 설계 및 구현",
             "loc": "기여도 : 80%(backend, cloud architecture 설계 및 UI 초기모델 구현)",

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="code-buddy library: rules route to a manual, the manual calls skills, skills cite principles">
+<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 20px; font-weight: 650; fill: #e6edf3; }
+  .title-s { font-size: 16px; font-weight: 650; fill: #e6edf3; }
+  .sub { font-size: 13.5px; fill: #9198a1; }
+  .num { font-size: 40px; font-weight: 700; fill: #8fa6dd; }
+  .cap { font-size: 15px; fill: #9198a1; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; fill: #9198a1; }
+  .face { stroke: #3b5694; stroke-width: 1.2; stroke-linejoin: round; }
+  .flow { stroke: #2f4373; stroke-width: 3; fill: none; stroke-dasharray: 2 10; stroke-linecap: round; animation: dash 1.2s linear infinite; }
+  .beam { stroke: #58a6ff; stroke-width: 2.5; fill: none; stroke-dasharray: 3 7; stroke-linecap: round; animation: dash 0.9s linear infinite; opacity: .8; }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  .top { animation: lit 8.0s linear infinite; }
+  .lit-num { animation: litnum 8.0s linear infinite; }
+  @keyframes lit { 0% { fill: #2f6fe0; } 12% { fill: #2f6fe0; } 22% { fill: #1d2740; } 100% { fill: #1d2740; } }
+  @keyframes litnum { 0% { fill: #ffffff; } 12% { fill: #ffffff; } 22% { fill: #8fa6dd; } 100% { fill: #8fa6dd; } }
+  .shackle { transform-box: fill-box; transform-origin: 100% 100%; animation: unlock 8.0s ease-in-out infinite; }
+  @keyframes unlock { 0%, 47% { transform: none; } 53%, 90% { transform: translateY(-5px) rotate(28deg); } 95%, 100% { transform: none; } }
+  .lock-body { fill: #f85149; animation: lockc 8.0s steps(1) infinite; }
+  .gate-label { font-size: 13px; font-weight: 600; fill: #f85149; animation: lockt 8.0s steps(1) infinite; }
+  @keyframes lockc { 0% { fill: #f85149; } 50% { fill: #3fb950; } 93% { fill: #f85149; } }
+  @keyframes lockt { 0% { fill: #f85149; } 50% { fill: #3fb950; } 93% { fill: #f85149; } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .beam, .top, .lit-num, .shackle, .lock-body, .gate-label { animation: none; }
+    .token { display: none; }
+  }
+</style>
+<text class="tag" x="110.0" y="46.0" text-anchor="middle">RULES.MD</text>
+<ellipse cx="110" cy="269" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="64.0,197.0 110.0,224.0 110.0,264.0 64.0,237.0" fill="#161e33"/>
+<polygon class="face" points="110.0,224.0 156.0,197.0 156.0,237.0 110.0,264.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-8.00s" points="110.0,170.0 156.0,197.0 110.0,224.0 64.0,197.0" fill="#1d2740"/>
+<text class="title" x="110.0" y="302.0" text-anchor="middle">rules</text>
+<text class="sub" x="110.0" y="323.0" text-anchor="middle">always loaded</text>
+<text class="tag" x="370.0" y="46.0" text-anchor="middle">MANUALS/</text>
+<ellipse cx="370" cy="155" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="324.0,107.0 370.0,134.0 370.0,150.0 324.0,123.0" fill="#161e33"/>
+<polygon class="face" points="370.0,134.0 416.0,107.0 416.0,123.0 370.0,150.0" fill="#111829"/>
+<polygon class="face" points="370.0,80.0 416.0,107.0 370.0,134.0 324.0,107.0" fill="#1d2740"/>
+<text class="title-s" x="432.0" y="116.0" text-anchor="start">build-feature</text>
+<ellipse cx="370" cy="265" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="324.0,217.0 370.0,244.0 370.0,260.0 324.0,233.0" fill="#161e33"/>
+<polygon class="face" points="370.0,244.0 416.0,217.0 416.0,233.0 370.0,260.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-6.24s" points="370.0,190.0 416.0,217.0 370.0,244.0 324.0,217.0" fill="#1d2740"/>
+<text class="title-s" x="432.0" y="226.0" text-anchor="start">debug-with-proof</text>
+<ellipse cx="370" cy="375" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="324.0,327.0 370.0,354.0 370.0,370.0 324.0,343.0" fill="#161e33"/>
+<polygon class="face" points="370.0,354.0 416.0,327.0 416.0,343.0 370.0,370.0" fill="#111829"/>
+<polygon class="face" points="370.0,300.0 416.0,327.0 370.0,354.0 324.0,327.0" fill="#1d2740"/>
+<text class="title-s" x="432.0" y="336.0" text-anchor="start">open-pr</text>
+<text class="tag" x="680.0" y="46.0" text-anchor="middle">SKILLS/</text>
+<ellipse cx="680" cy="155" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="634.0,107.0 680.0,134.0 680.0,150.0 634.0,123.0" fill="#161e33"/>
+<polygon class="face" points="680.0,134.0 726.0,107.0 726.0,123.0 680.0,150.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-4.16s" points="680.0,80.0 726.0,107.0 680.0,134.0 634.0,107.0" fill="#1d2740"/>
+<text class="title-s" x="742.0" y="116.0" text-anchor="start">test-first</text>
+<ellipse cx="680" cy="265" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="634.0,217.0 680.0,244.0 680.0,260.0 634.0,233.0" fill="#161e33"/>
+<polygon class="face" points="680.0,244.0 726.0,217.0 726.0,233.0 680.0,260.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-3.76s" points="680.0,190.0 726.0,217.0 680.0,244.0 634.0,217.0" fill="#1d2740"/>
+<text class="title-s" x="742.0" y="226.0" text-anchor="start">review</text>
+<ellipse cx="680" cy="375" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="634.0,327.0 680.0,354.0 680.0,370.0 634.0,343.0" fill="#161e33"/>
+<polygon class="face" points="680.0,354.0 726.0,327.0 726.0,343.0 680.0,370.0" fill="#111829"/>
+<polygon class="face" points="680.0,300.0 726.0,327.0 680.0,354.0 634.0,327.0" fill="#1d2740"/>
+<text class="title-s" x="742.0" y="336.0" text-anchor="start">lint-prose</text>
+<text class="tag" x="940.0" y="46.0" text-anchor="middle">PRINCIPLES/</text>
+<ellipse cx="940" cy="155" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="894.0,107.0 940.0,134.0 940.0,150.0 894.0,123.0" fill="#161e33"/>
+<polygon class="face" points="940.0,134.0 986.0,107.0 986.0,123.0 940.0,150.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-1.92s" points="940.0,80.0 986.0,107.0 940.0,134.0 894.0,107.0" fill="#1d2740"/>
+<text class="title-s" x="1002.0" y="116.0" text-anchor="start">verify-in-small-units</text>
+<ellipse cx="940" cy="265" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="894.0,217.0 940.0,244.0 940.0,260.0 894.0,233.0" fill="#161e33"/>
+<polygon class="face" points="940.0,244.0 986.0,217.0 986.0,233.0 940.0,260.0" fill="#111829"/>
+<polygon class="face" points="940.0,190.0 986.0,217.0 940.0,244.0 894.0,217.0" fill="#1d2740"/>
+<text class="title-s" x="1002.0" y="226.0" text-anchor="start">smallest-change</text>
+<ellipse cx="940" cy="375" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="894.0,327.0 940.0,354.0 940.0,370.0 894.0,343.0" fill="#161e33"/>
+<polygon class="face" points="940.0,354.0 986.0,327.0 986.0,343.0 940.0,370.0" fill="#111829"/>
+<polygon class="face" points="940.0,300.0 986.0,327.0 940.0,354.0 894.0,327.0" fill="#1d2740"/>
+<text class="title-s" x="1002.0" y="336.0" text-anchor="start">fix-root-cause</text>
+<path class="flow" d="M162.0,217.0 L318.0,225.0"/>
+<path class="flow" d="M596.0,225.0 L628.0,115.0"/>
+<path class="flow" d="M596.0,225.0 L628.0,225.0"/>
+<path class="flow" d="M836.0,115.0 L888.0,115.0"/>
+<g class="token"><circle r="9" fill="#58a6ff" filter="url(#glow)"><animateMotion dur="8.0s" repeatCount="indefinite" path="M110.0,154.0 L370.0,174.0 L680.0,64.0 L940.0,64.0" calcMode="linear" keyTimes="0.000;0.220;0.360;0.480;0.760;1.000" keyPoints="0.0000;0.3069;0.3069;0.6940;1.0000;1.0000"/></circle></g>
+<text class="cap" x="600.0" y="446" text-anchor="middle">Example: a bug report routes to debug-with-proof, which calls test-first and review.</text>
+</svg>
