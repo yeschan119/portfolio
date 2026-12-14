@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" role="img" aria-label="code-buddy architecture: user, hooks, Claude Code session, plugin content, PreToolUse guards, gate state, and targets (repo, lessons, GitHub)">
+<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 20px; font-weight: 650; fill: #e6edf3; }
+  .title-s { font-size: 16px; font-weight: 650; fill: #e6edf3; }
+  .sub { font-size: 13.5px; fill: #9198a1; }
+  .num { font-size: 40px; font-weight: 700; fill: #8fa6dd; }
+  .cap { font-size: 15px; fill: #9198a1; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; fill: #9198a1; }
+  .face { stroke: #3b5694; stroke-width: 1.2; stroke-linejoin: round; }
+  .flow { stroke: #2f4373; stroke-width: 3; fill: none; stroke-dasharray: 2 10; stroke-linecap: round; animation: dash 1.2s linear infinite; }
+  .beam { stroke: #58a6ff; stroke-width: 2.5; fill: none; stroke-dasharray: 3 7; stroke-linecap: round; animation: dash 0.9s linear infinite; opacity: .8; }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  .top { animation: lit 12.0s linear infinite; }
+  .lit-num { animation: litnum 12.0s linear infinite; }
+  @keyframes lit { 0% { fill: #2f6fe0; } 12% { fill: #2f6fe0; } 22% { fill: #1d2740; } 100% { fill: #1d2740; } }
+  @keyframes litnum { 0% { fill: #ffffff; } 12% { fill: #ffffff; } 22% { fill: #8fa6dd; } 100% { fill: #8fa6dd; } }
+  .shackle { transform-box: fill-box; transform-origin: 100% 100%; animation: unlock 12.0s ease-in-out infinite; }
+  @keyframes unlock { 0%, 71% { transform: none; } 77%, 93% { transform: translateY(-5px) rotate(28deg); } 98%, 100% { transform: none; } }
+  .lock-body { fill: #f85149; animation: lockc 12.0s steps(1) infinite; }
+  .gate-label { font-size: 13px; font-weight: 600; fill: #f85149; animation: lockt 12.0s steps(1) infinite; }
+  @keyframes lockc { 0% { fill: #f85149; } 74% { fill: #3fb950; } 96% { fill: #f85149; } }
+  @keyframes lockt { 0% { fill: #f85149; } 74% { fill: #3fb950; } 96% { fill: #f85149; } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .beam, .top, .lit-num, .shackle, .lock-body, .gate-label { animation: none; }
+    .token { display: none; }
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4373"/></marker></defs>
+<style>.edge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #9198a1; }.big { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #e6edf3; }</style>
+<rect x="40" y="20" width="620" height="130" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="56" y="44" style="fill:#58a6ff">YOU</text>
+<text class="big" x="700" y="62">code-buddy</text>
+<text class="sub" x="700.0" y="88.0" text-anchor="start">One harness for Claude Code: always-on rules, manuals and principles,</text>
+<text class="sub" x="700.0" y="106.0" text-anchor="start">an approval gate before code, a command guard, and approval-first git.</text>
+<rect x="40" y="180" width="620" height="160" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="56" y="204" style="fill:#58a6ff">HOOKS · SESSION IN</text>
+<text class="sub" x="644" y="204" text-anchor="end">hooks/hooks.json</text>
+<rect x="40" y="370" width="620" height="230" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="56" y="394" style="fill:#58a6ff">CLAUDE CODE SESSION</text>
+<rect x="700" y="180" width="540" height="420" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="716" y="204" style="fill:#58a6ff">PLUGIN CONTENT</text>
+<text class="sub" x="1224" y="204" text-anchor="end">read by Claude, never executed</text>
+<rect x="40" y="630" width="620" height="150" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="56" y="654" style="fill:#58a6ff">HOOKS · PRETOOLUSE</text>
+<text class="sub" x="644" y="654" text-anchor="end">Edit · Write · Bash</text>
+<rect x="700" y="630" width="540" height="150" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="716" y="654" style="fill:#58a6ff">GATE STATE</text>
+<text class="sub" x="1224" y="654" text-anchor="end">~/.claude/code-buddy/gates/</text>
+<rect x="40" y="810" width="1200" height="130" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text class="tag" x="56" y="834" style="fill:#58a6ff">TARGETS</text>
+<ellipse cx="95" cy="113.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="65.0,67.0 95.0,84.0 95.0,108.0 65.0,91.0" fill="#161e33"/>
+<polygon class="face" points="95.0,84.0 125.0,67.0 125.0,91.0 95.0,108.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-8.64s" points="95.0,50.0 125.0,67.0 95.0,84.0 65.0,67.0" fill="#1d2740"/>
+<text class="title-s" x="139.0" y="69.0" text-anchor="start">You</text>
+<text class="sub" x="139.0" y="88.0" text-anchor="start">prompt · approval report sign-off</text>
+<text class="sub" x="139.0" y="105.0" text-anchor="start">/break-ground · /open-gate · /autopilot</text>
+<ellipse cx="250" cy="265.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="220.0,219.0 250.0,236.0 250.0,260.0 220.0,243.0" fill="#161e33"/>
+<polygon class="face" points="250.0,236.0 280.0,219.0 280.0,243.0 250.0,260.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-8.04s" points="250.0,202.0 280.0,219.0 250.0,236.0 220.0,219.0" fill="#1d2740"/>
+<text class="title-s" x="250.0" y="290.0" text-anchor="middle">prompt_reminder.py</text>
+<text class="sub" x="250.0" y="309.0" text-anchor="middle">UserPromptSubmit</text>
+<text class="sub" x="250.0" y="326.0" text-anchor="middle">manual reminder · autopilot / ship</text>
+<ellipse cx="500" cy="265.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="470.0,219.0 500.0,236.0 500.0,260.0 470.0,243.0" fill="#161e33"/>
+<polygon class="face" points="500.0,236.0 530.0,219.0 530.0,243.0 500.0,260.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-11.04s" points="500.0,202.0 530.0,219.0 500.0,236.0 470.0,219.0" fill="#1d2740"/>
+<text class="title-s" x="500.0" y="290.0" text-anchor="middle">session_start.py</text>
+<text class="sub" x="500.0" y="309.0" text-anchor="middle">SessionStart</text>
+<text class="sub" x="500.0" y="326.0" text-anchor="middle">injects RULES.md · lessons · gate cmd</text>
+<ellipse cx="250" cy="497" rx="48" ry="9" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="204.0,427.0 250.0,454.0 250.0,492.0 204.0,465.0" fill="#161e33"/>
+<polygon class="face" points="250.0,454.0 296.0,427.0 296.0,465.0 250.0,492.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-9.60s" points="250.0,400.0 296.0,427.0 250.0,454.0 204.0,427.0" fill="#1d2740"/>
+<text class="title-s" x="250.0" y="522.0" text-anchor="middle">Claude main thread</text>
+<text class="sub" x="250.0" y="541.0" text-anchor="middle">matches 1 of 22 manuals · approval report</text>
+<text class="sub" x="250.0" y="558.0" text-anchor="middle">completion report · asks to ship</text>
+<ellipse cx="470" cy="455.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="440.0,409.0 470.0,426.0 470.0,450.0 440.0,433.0" fill="#161e33"/>
+<polygon class="face" points="470.0,426.0 500.0,409.0 500.0,433.0 470.0,450.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-5.40s" points="470.0,392.0 500.0,409.0 470.0,426.0 440.0,409.0" fill="#1d2740"/>
+<text class="title-s" x="514.0" y="411.0" text-anchor="start">delegate-worker</text>
+<text class="sub" x="514.0" y="430.0" text-anchor="start">reads WORKER.md · code · verify</text>
+<ellipse cx="470" cy="525.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="440.0,479.0 470.0,496.0 470.0,520.0 440.0,503.0" fill="#161e33"/>
+<polygon class="face" points="470.0,496.0 500.0,479.0 500.0,503.0 470.0,520.0" fill="#111829"/>
+<polygon class="face" points="470.0,462.0 500.0,479.0 470.0,496.0 440.0,479.0" fill="#1d2740"/>
+<text class="title-s" x="514.0" y="481.0" text-anchor="start">comment-hunter</text>
+<text class="sub" x="514.0" y="500.0" text-anchor="start">read-only comment review</text>
+<ellipse cx="470" cy="583.4000000000001" rx="25" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="446.0,545.6 470.0,559.2 470.0,578.4 446.0,564.8" fill="#161e33"/>
+<polygon class="face" points="470.0,559.2 494.0,545.6 494.0,564.8 470.0,578.4" fill="#111829"/>
+<polygon class="face" points="470.0,532.0 494.0,545.6 470.0,559.2 446.0,545.6" fill="#1d2740"/>
+<text class="title-s" x="508.0" y="547.6" text-anchor="start">statusline HUD</text>
+<text class="sub" x="508.0" y="566.6" text-anchor="start">branch · model · usage · ctx</text>
+<ellipse cx="752" cy="285.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="722.0,239.0 752.0,256.0 752.0,280.0 722.0,263.0" fill="#161e33"/>
+<polygon class="face" points="752.0,256.0 782.0,239.0 782.0,263.0 752.0,280.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-12.00s" points="752.0,222.0 782.0,239.0 752.0,256.0 722.0,239.0" fill="#1d2740"/>
+<text class="title-s" x="796.0" y="241.0" text-anchor="start">rules/</text>
+<text class="sub" x="796.0" y="260.0" text-anchor="start">RULES.md → injected every session</text>
+<text class="sub" x="796.0" y="277.0" text-anchor="start">WORKER.md → every subagent · STYLE.md → on demand</text>
+<ellipse cx="752" cy="363.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="722.0,317.0 752.0,334.0 752.0,358.0 722.0,341.0" fill="#161e33"/>
+<polygon class="face" points="752.0,334.0 782.0,317.0 782.0,341.0 752.0,358.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-7.20s" points="752.0,300.0 782.0,317.0 752.0,334.0 722.0,317.0" fill="#1d2740"/>
+<text class="title-s" x="796.0" y="319.0" text-anchor="start">manuals/ · 22</text>
+<text class="sub" x="796.0" y="338.0" text-anchor="start">step lists matched to the request (debug-with-proof, open-pr, …)</text>
+<ellipse cx="752" cy="427.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="722.0,381.0 752.0,398.0 752.0,422.0 722.0,405.0" fill="#161e33"/>
+<polygon class="face" points="752.0,398.0 782.0,381.0 782.0,405.0 752.0,422.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-6.84s" points="752.0,364.0 782.0,381.0 752.0,398.0 722.0,381.0" fill="#1d2740"/>
+<text class="title-s" x="796.0" y="383.0" text-anchor="start">skills/ · 41</text>
+<text class="sub" x="796.0" y="402.0" text-anchor="start">/code-buddy:* commands and engineering skills</text>
+<ellipse cx="752" cy="491.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="722.0,445.0 752.0,462.0 752.0,486.0 722.0,469.0" fill="#161e33"/>
+<polygon class="face" points="752.0,462.0 782.0,445.0 782.0,469.0 752.0,486.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-6.48s" points="752.0,428.0 782.0,445.0 752.0,462.0 722.0,445.0" fill="#1d2740"/>
+<text class="title-s" x="796.0" y="447.0" text-anchor="start">principles/ · 23</text>
+<text class="sub" x="796.0" y="466.0" text-anchor="start">decision rules RULES.md points to at the right moment</text>
+<ellipse cx="752" cy="555.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="722.0,509.0 752.0,526.0 752.0,550.0 722.0,533.0" fill="#161e33"/>
+<polygon class="face" points="752.0,526.0 782.0,509.0 782.0,533.0 752.0,550.0" fill="#111829"/>
+<polygon class="face" points="752.0,492.0 782.0,509.0 752.0,526.0 722.0,509.0" fill="#1d2740"/>
+<text class="title-s" x="796.0" y="511.0" text-anchor="start">agents/ · 2</text>
+<text class="sub" x="796.0" y="530.0" text-anchor="start">delegate-worker · comment-hunter definitions</text>
+<text class="sub" x="722.0" y="576.0" text-anchor="start">mods/ chat-sections · prompt-history ship as separate UI plugins</text>
+<ellipse cx="250" cy="715.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="220.0,669.0 250.0,686.0 250.0,710.0 220.0,693.0" fill="#161e33"/>
+<polygon class="face" points="250.0,686.0 280.0,669.0 280.0,693.0 250.0,710.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-3.60s" points="250.0,652.0 280.0,669.0 250.0,686.0 220.0,669.0" fill="#1d2740"/>
+<text class="title-s" x="250.0" y="740.0" text-anchor="middle">build_gate.py</text>
+<text class="sub" x="250.0" y="759.0" text-anchor="middle">Write · Edit · Bash</text>
+<text class="sub" x="250.0" y="776.0" text-anchor="middle">code edits wait for approval</text>
+<ellipse cx="500" cy="715.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="470.0,669.0 500.0,686.0 500.0,710.0 470.0,693.0" fill="#161e33"/>
+<polygon class="face" points="500.0,686.0 530.0,669.0 530.0,693.0 500.0,710.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-3.36s" points="500.0,652.0 530.0,669.0 500.0,686.0 470.0,669.0" fill="#1d2740"/>
+<text class="title-s" x="500.0" y="740.0" text-anchor="middle">bash_guard.py</text>
+<text class="sub" x="500.0" y="759.0" text-anchor="middle">Bash</text>
+<text class="sub" x="500.0" y="776.0" text-anchor="middle">block · ask · pass</text>
+<g transform="translate(324.0,664.0)"><path class="shackle" d="M4,12 V7 a7,7 0 0 1 14,0 V12" fill="none" stroke="#9198a1" stroke-width="3" stroke-linecap="round"/><rect class="lock-body" x="0" y="11" width="22" height="17" rx="4"/><circle cx="11" cy="19.5" r="2.4" fill="#ffffff"/></g>
+<text class="gate-label" x="335.0" y="710.0" text-anchor="middle"></text>
+<polygon class="face" points="738.0,677.0 760.0,690.0 760.0,698.0 738.0,685.0" fill="#161e33"/>
+<polygon class="face" points="760.0,690.0 782.0,677.0 782.0,685.0 760.0,698.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-3.00s" points="760.0,664.0 782.0,677.0 760.0,690.0 738.0,677.0" fill="#1d2740"/>
+<text class="sub" x="760.0" y="718.0" text-anchor="middle">build</text>
+<polygon class="face" points="842.0,677.0 864.0,690.0 864.0,698.0 842.0,685.0" fill="#161e33"/>
+<polygon class="face" points="864.0,690.0 886.0,677.0 886.0,685.0 864.0,698.0" fill="#111829"/>
+<polygon class="face" points="864.0,664.0 886.0,677.0 864.0,690.0 842.0,677.0" fill="#1d2740"/>
+<text class="sub" x="864.0" y="718.0" text-anchor="middle">danger</text>
+<polygon class="face" points="946.0,677.0 968.0,690.0 968.0,698.0 946.0,685.0" fill="#161e33"/>
+<polygon class="face" points="968.0,690.0 990.0,677.0 990.0,685.0 968.0,698.0" fill="#111829"/>
+<polygon class="face" points="968.0,664.0 990.0,677.0 968.0,690.0 946.0,677.0" fill="#1d2740"/>
+<text class="sub" x="968.0" y="718.0" text-anchor="middle">testfile</text>
+<polygon class="face" points="1050.0,677.0 1072.0,690.0 1072.0,698.0 1050.0,685.0" fill="#161e33"/>
+<polygon class="face" points="1072.0,690.0 1094.0,677.0 1094.0,685.0 1072.0,698.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-7.68s" points="1072.0,664.0 1094.0,677.0 1072.0,690.0 1050.0,677.0" fill="#1d2740"/>
+<text class="sub" x="1072.0" y="718.0" text-anchor="middle">autonomy</text>
+<polygon class="face" points="1154.0,677.0 1176.0,690.0 1176.0,698.0 1154.0,685.0" fill="#161e33"/>
+<polygon class="face" points="1176.0,690.0 1198.0,677.0 1198.0,685.0 1176.0,698.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-7.68s" points="1176.0,664.0 1198.0,677.0 1176.0,690.0 1154.0,677.0" fill="#1d2740"/>
+<text class="sub" x="1176.0" y="718.0" text-anchor="middle">ship</text>
+<text class="sub" x="716.0" y="750.0" text-anchor="start">build · danger · testfile ← /break-ground · /open-gate · /test-commit-gate</text>
+<text class="sub" x="716.0" y="768.0" text-anchor="start">autonomy · ship ← prompt_reminder, for one session · one request</text>
+<ellipse cx="250" cy="909.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="220.0,863.0 250.0,880.0 250.0,904.0 220.0,887.0" fill="#161e33"/>
+<polygon class="face" points="250.0,880.0 280.0,863.0 280.0,887.0 250.0,904.0" fill="#111829"/>
+<polygon class="face" points="250.0,846.0 280.0,863.0 250.0,880.0 220.0,863.0" fill="#1d2740"/>
+<text class="title-s" x="294.0" y="865.0" text-anchor="start">project repo</text>
+<text class="sub" x="294.0" y="884.0" text-anchor="start">approved code changes · commits</text>
+<ellipse cx="560" cy="909.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="530.0,863.0 560.0,880.0 560.0,904.0 530.0,887.0" fill="#161e33"/>
+<polygon class="face" points="560.0,880.0 590.0,863.0 590.0,887.0 560.0,904.0" fill="#111829"/>
+<polygon class="face" points="560.0,846.0 590.0,863.0 560.0,880.0 530.0,863.0" fill="#1d2740"/>
+<text class="title-s" x="604.0" y="865.0" text-anchor="start">.claude/lessons.md</text>
+<text class="sub" x="604.0" y="884.0" text-anchor="start">injected each session · /record-lessons adds</text>
+<ellipse cx="940" cy="909.0" rx="32" ry="8" fill="#000000" opacity="0.55" filter="url(#blur)"/>
+<polygon class="face" points="910.0,863.0 940.0,880.0 940.0,904.0 910.0,887.0" fill="#161e33"/>
+<polygon class="face" points="940.0,880.0 970.0,863.0 970.0,887.0 940.0,904.0" fill="#111829"/>
+<polygon class="face top" style="animation-delay:-1.20s" points="940.0,846.0 970.0,863.0 940.0,880.0 910.0,863.0" fill="#1d2740"/>
+<text class="title-s" x="984.0" y="865.0" text-anchor="start">GitHub</text>
+<text class="sub" x="984.0" y="884.0" text-anchor="start">push · PR (--base required) · you merge</text>
+<path class="flow" d="M95.0,114.0 L95.0,162.0 L250.0,162.0 L250.0,194.0" marker-end="url(#arrow)"/>
+<text class="edge" x="103" y="150" text-anchor="start">prompt</text>
+<path class="flow" d="M718.0,251.0 L630.0,251.0 L630.0,231.0 L536.0,231.0" marker-end="url(#arrow)"/>
+<text class="edge" x="640" y="243.0" text-anchor="start">RULES.md</text>
+<path class="flow" d="M500.0,330.0 L500.0,352.0 L285.0,352.0 L285.0,410.0" marker-end="url(#arrow)"/>
+<text class="edge" x="400" y="346" text-anchor="middle">context</text>
+<path class="flow" d="M250.0,330.0 L250.0,398.0" marker-end="url(#arrow)"/>
+<text class="edge" x="242" y="372" text-anchor="end">reminder</text>
+<path class="flow" d="M296.0,446.0 L380.0,446.0 L380.0,421.0 L434.0,421.0" marker-end="url(#arrow)"/>
+<text class="edge" x="338" y="440" text-anchor="middle">spawns</text>
+<path class="flow" d="M380.0,446.0 L380.0,491.0 L434.0,491.0" marker-end="url(#arrow)"/>
+<path class="flow" d="M700.0,470.0 L664.0,470.0" marker-end="url(#arrow)"/>
+<text class="edge" transform="rotate(-90 682 520)" x="682" y="520" text-anchor="middle">reads</text>
+<path class="flow" d="M250.0,590.0 L250.0,644.0" marker-end="url(#arrow)"/>
+<path class="flow" d="M500.0,590.0 L500.0,644.0" marker-end="url(#arrow)"/>
+<text class="edge" x="375" y="620" text-anchor="middle">tool calls</text>
+<path class="flow" d="M700.0,690.0 L538.0,690.0" marker-end="url(#arrow)"/>
+<text class="edge" x="620" y="684" text-anchor="middle">checks</text>
+<path class="flow" d="M250.0,782.0 L250.0,838.0" marker-end="url(#arrow)"/>
+<text class="edge" x="258" y="806" text-anchor="start">allowed edits</text>
+<path class="flow" d="M500.0,782.0 L500.0,798.0 L940.0,798.0 L940.0,838.0" marker-end="url(#arrow)"/>
+<text class="edge" x="720" y="792" text-anchor="middle">commit · push · PR</text>
+<g class="token" opacity="0"><circle r="8" fill="#58a6ff" filter="url(#glow)"/><animateMotion dur="12.0s" repeatCount="indefinite" path="M718.0,251.0 L630.0,251.0 L630.0,231.0 L500.0,231.0 L500.0,352.0 L285.0,352.0 L285.0,420.0" calcMode="linear" keyTimes="0;0.000;0.220;1" keyPoints="0;0;1;1"/><animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.000;0.010;0.220;0.240;1" values="0;0;1;1;0;0"/></g>
+<g class="token" opacity="0"><circle r="8" fill="#58a6ff" filter="url(#glow)"/><animateMotion dur="12.0s" repeatCount="indefinite" path="M95.0,114.0 L95.0,162.0 L250.0,162.0 L250.0,446.0 L380.0,446.0 L380.0,421.0 L470.0,421.0" calcMode="linear" keyTimes="0;0.280;0.560;1" keyPoints="0;0;1;1"/><animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.280;0.290;0.560;0.580;1" values="0;0;1;1;0;0"/></g>
+<g class="token" opacity="0"><circle r="8" fill="#58a6ff" filter="url(#glow)"/><animateMotion dur="12.0s" repeatCount="indefinite" path="M470.0,421.0 L500.0,441.0 L500.0,660.0 L500.0,798.0 L940.0,798.0 L940.0,846.0" calcMode="linear" keyTimes="0;0.620;0.920;1" keyPoints="0;0;1;1"/><animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.620;0.630;0.920;0.940;1" values="0;0;1;1;0;0"/></g>
+</svg>
